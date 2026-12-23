@@ -35,6 +35,7 @@
     a { color: var(--accent); text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     input, select, textarea { font-family: inherit; font-size: inherit; }
+    [hidden] { display: none !important; }
 
     /* ============ LAYOUT ============ */
     .app { display: flex; min-height: 100vh; }
@@ -55,7 +56,8 @@
       letter-spacing: -0.02em;
     }
     .sidebar-brand span { color: #60a5fa; }
-    .sidebar-nav { padding: 12px 10px; flex: 1; }
+    .sidebar-nav { padding: 12px 10px; flex: 1; overflow-y: auto; }
+    .nav-group-label { padding: 18px 12px 8px; color: #64748b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .nav-item {
       display: flex;
       align-items: center;
@@ -95,6 +97,7 @@
     }
     .topbar-left { display: flex; align-items: center; gap: 16px; }
     .company-select {
+      display: inline-block;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
@@ -112,12 +115,55 @@
     }
     .env-badge.prod { background: var(--success-bg); color: var(--success); }
     .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .session-role { color: var(--muted); font-size: 12px; }
     .avatar {
       width: 32px; height: 32px; border-radius: 50%;
       background: var(--accent); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 600;
     }
+    .profile-gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 20px; background: #f7f8fa;
+    }
+    .profile-panel { width: 100%; max-width: 760px; }
+    .profile-brand { font-size: 20px; font-weight: 700; margin-bottom: 32px; }
+    .profile-brand span { color: #1a56db; }
+    .profile-heading { margin-bottom: 22px; }
+    .profile-heading h1 { font-size: 25px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .profile-heading p { color: var(--muted); }
+    .profile-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .profile-option {
+      min-height: 180px; padding: 20px; text-align: left; color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .profile-option:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(26, 86, 219, 0.1); }
+    .profile-icon {
+      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px; border-radius: 10px; background: var(--accent-soft);
+      color: var(--accent); font-size: 18px;
+    }
+    .profile-option strong { display: block; font-size: 14px; margin-bottom: 5px; }
+    .profile-option small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .profile-account { margin-top: 20px; color: var(--muted); font-size: 12px; text-align: center; }
+    .session-switch { border: 0; background: transparent; color: var(--accent); font-size: 12px; }
+    .platform-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .platform-tab { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; background: var(--surface); color: var(--text); font-size: 13px; }
+    .platform-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .platform-panel { display: none; }
+    .platform-panel.active { display: block; }
+    .platform-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .platform-toolbar h2 { font-size: 15px; }
+    .platform-note { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+    .platform-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .platform-form-grid .field textarea { width: 100%; min-height: 76px; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .check-list label { color: var(--text); font-size: 13px; }
+    .platform-actions { display: flex; gap: 6px; white-space: nowrap; }
+    .platform-audit { margin-top: 20px; }
+    .platform-modal { max-width: 720px; }
+    .platform-modal .modal-body { display: flex; flex-direction: column; gap: 14px; }
     .content { padding: 24px; flex: 1; overflow-y: auto; }
     .view { display: none; }
     .view.active { display: block; }
@@ -310,7 +356,7 @@
     /* ============ RESPONSIVE ============ */
     @media (max-width: 820px) {
       .sidebar { width: 60px; }
-      .sidebar-brand, .nav-item span:not(.ic), .sidebar-footer { display: none; }
+      .sidebar-brand, .nav-item span:not(.ic), .sidebar-footer, .nav-group-label { display: none; }
       .nav-item { justify-content: center; padding: 10px; }
       .content { padding: 16px; }
       .topbar { padding: 0 14px; }
@@ -318,7 +364,34 @@
   </style>
 </head>
 <body>
-<div class="app">
+<main class="profile-gate" id="profileGate">
+  <div class="profile-panel">
+    <div class="profile-brand">Hangaroa<span>.</span></div>
+    <div class="profile-heading">
+      <h1>Selecciona un perfil para iniciar</h1>
+      <p>Elige con qué permisos quieres ingresar a la plataforma.</p>
+    </div>
+    <div class="profile-list">
+      <button class="profile-option" type="button" data-profile="administrador_empresa">
+        <span class="profile-icon">⚙</span>
+        <strong>Administrador de empresa</strong>
+        <small>Camila Mendoza · administra la configuración y operación de Hangaroa S.A.</small>
+      </button>
+      <button class="profile-option" type="button" data-profile="operador">
+        <span class="profile-icon">▤</span>
+        <strong>Operador</strong>
+        <small>Camila Mendoza · consulta comprobantes y emite facturas.</small>
+      </button>
+      <button class="profile-option" type="button" data-profile="administrador_plataforma">
+        <span class="profile-icon">⌘</span>
+        <strong>Administrador de plataforma</strong>
+        <small>Sofía Torres · gestiona la plataforma y sus empresas.</small>
+      </button>
+    </div>
+    <p class="profile-account">Camila puede tener ambos perfiles de empresa. El administrador de plataforma es un usuario independiente.</p>
+  </div>
+</main>
+<div class="app" hidden>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
@@ -330,14 +403,33 @@
       <button class="nav-item" data-view="documentos">
         <span class="ic">▤</span><span>Comprobantes</span>
       </button>
+      <button class="nav-item operator-nav-item" data-view="receptores" hidden>
+        <span class="ic">♙</span><span>Receptores</span>
+      </button>
       <button class="nav-item" data-view="emitir">
-        <span class="ic">＋</span><span>Emitir factura</span>
+        <span class="ic">＋</span><span>Emitir comprobante</span>
       </button>
       <button class="nav-item" data-view="catalogo">
         <span class="ic">▦</span><span>Catálogo</span>
       </button>
       <button class="nav-item" data-view="config">
-        <span class="ic">⚙</span><span>Configuración</span>
+        <span class="ic">⚙</span><span>Empresa y certificado</span>
+      </button>
+      <div class="nav-group-label admin-nav-item" hidden>Administración de empresa</div>
+      <button class="nav-item admin-nav-item" data-view="establecimientos" hidden>
+        <span class="ic">⌂</span><span>Establecimientos</span>
+      </button>
+      <button class="nav-item admin-nav-item" data-view="puntos" hidden>
+        <span class="ic">▣</span><span>Puntos de emisión</span>
+      </button>
+      <button class="nav-item admin-nav-item" data-view="secuenciales" hidden>
+        <span class="ic">#</span><span>Secuenciales</span>
+      </button>
+      <button class="nav-item admin-nav-item" data-view="usuarios" hidden>
+        <span class="ic">♙</span><span>Usuarios y roles</span>
+      </button>
+      <button class="nav-item admin-nav-item" data-view="api-keys" hidden>
+        <span class="ic">⌘</span><span>API keys</span>
       </button>
     </nav>
     <div class="sidebar-footer">Hangaroa S.A. · v0.1</div>
@@ -347,15 +439,14 @@
   <div class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <select class="company-select" id="companySelect">
-          <option>Hangaroa S.A. · 0999999999001</option>
-          <option>Andina Logistics Cía. Ltda. · 0998888888001</option>
-        </select>
+        <span class="company-select" id="companySelect">Hangaroa S.A. · 0999999999001</span>
         <span class="env-badge" id="envBadge">Ambiente de pruebas</span>
       </div>
       <div class="topbar-right">
-        <span style="font-size:12.5px;color:var(--muted)">Camila Mendoza</span>
-        <div class="avatar">CM</div>
+        <span class="session-role" id="sessionRole"></span>
+        <span style="font-size:12.5px;color:var(--muted)" id="sessionName">Camila Mendoza</span>
+        <div class="avatar" id="sessionAvatar">CM</div>
+        <button class="session-switch" type="button" onclick="switchProfile()">Cambiar perfil</button>
       </div>
     </header>
 
@@ -365,7 +456,7 @@
       <section class="view active" id="view-dashboard">
         <div class="page-head">
           <h1>Resumen</h1>
-          <p>Estado general de los comprobantes de la empresa seleccionada.</p>
+          <p>Estado general de los comprobantes de Hangaroa S.A.</p>
         </div>
 
         <div class="cards">
@@ -460,16 +551,55 @@
         </div>
       </section>
 
+      <section class="view" id="view-receptores">
+        <div class="page-head"><h1>Receptores</h1><p>Clientes, proveedores y sujetos retenidos de Hangaroa S.A.</p></div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="filters">
+              <input type="search" id="receiverSearch" placeholder="Buscar por identificación o nombre">
+            </div>
+            <button class="btn btn-primary" type="button" onclick="openReceiverEditor(null)">＋ Nuevo receptor</button>
+          </div>
+          <div id="receiversTable"></div>
+        </div>
+      </section>
+
       <!-- ===== VIEW: EMITIR ===== -->
       <section class="view" id="view-emitir">
         <div class="page-head">
-          <h1>Emitir factura</h1>
-          <p>La emisión es asíncrona: el comprobante se encola y el estado se actualiza en segundo plano.</p>
+          <h1>Emitir comprobante</h1>
+          <p>Se acepta la solicitud (202 Accepted) y el procesamiento continúa en segundo plano.</p>
+        </div>
+
+        <form id="emisionForm">
+        <div class="form-section">
+          <h3>Tipo y punto de emisión</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>Tipo de comprobante</label>
+              <select id="comprobanteTipo">
+                <option value="factura">Factura</option>
+                <option value="nota_credito">Nota de crédito</option>
+                <option value="nota_debito">Nota de débito</option>
+                <option value="guia_remision">Guía de remisión</option>
+                <option value="liquidacion_compra">Liquidación de compra</option>
+                <option value="retencion">Comprobante de retención</option>
+              </select>
+            </div>
+            <div class="field"><label>Establecimiento</label><select id="emisionEstablishment"></select></div>
+            <div class="field"><label>Punto de emisión</label><select id="emisionPoint"></select></div>
+          </div>
+          <div id="tipoComprobanteFields"></div>
         </div>
 
         <div class="form-section">
           <h3>Receptor</h3>
           <div class="form-row">
+            <div class="field">
+              <label>Receptor guardado (opcional)</label>
+              <input type="search" id="receiverLookup" list="receiverOptions" placeholder="Buscar por identificación o nombre">
+              <datalist id="receiverOptions"></datalist>
+            </div>
             <div class="field">
               <label>Tipo de identificación</label>
               <select id="recTipoId">
@@ -480,21 +610,24 @@
             </div>
             <div class="field">
               <label>Identificación</label>
-              <input type="text" id="recIdent" value="0912345678">
+              <input type="text" id="recIdent" value="0912345678" required>
             </div>
             <div class="field">
               <label>Nombre o razón social</label>
-              <input type="text" id="recNombre" value="Luis Alberto Vera">
+              <input type="text" id="recNombre" value="Luis Alberto Vera" required>
             </div>
             <div class="field">
               <label>Correo (opcional)</label>
               <input type="email" id="recEmail" value="luis.vera@ejemplo.ec">
             </div>
+            <div class="field"><label>Dirección</label><input type="text" id="recDireccion" value="Quito"></div>
+            <div class="field"><label>Teléfono</label><input type="text" id="recTelefono" value=""></div>
           </div>
         </div>
 
         <div class="form-section">
           <h3>Detalle</h3>
+          <datalist id="productOptions"></datalist>
           <table class="items-table" id="itemsTable">
             <thead>
               <tr>
@@ -509,7 +642,25 @@
             </thead>
             <tbody id="itemsBody"></tbody>
           </table>
-          <button class="btn btn-sm" onclick="addItem()">＋ Agregar ítem</button>
+          <button class="btn btn-sm" type="button" onclick="addItem()">＋ Agregar ítem</button>
+        </div>
+
+        <div class="form-section">
+          <h3>Información adicional</h3>
+          <div class="form-row">
+            <div class="field"><label>Nombre del dato</label><input id="additionalInfoName" maxlength="100"></div>
+            <div class="field"><label>Valor</label><input id="additionalInfoValue" maxlength="300"></div>
+            <div class="field"><label>Detalle adicional del ítem</label><input id="itemAdditionalInfo" maxlength="300"></div>
+          </div>
+        </div>
+
+        <div class="form-section" id="paymentSection">
+          <h3>Pago</h3>
+          <div class="form-row">
+            <div class="field"><label>Forma de pago</label><select id="paymentForm"><option value="01">Sin utilización del sistema financiero</option><option value="20">Otros con utilización del sistema financiero</option></select></div>
+            <div class="field"><label>Plazo</label><input id="paymentTerm" type="number" min="0" value="0"></div>
+            <div class="field"><label>Unidad de tiempo</label><select id="paymentUnit"><option value="días">Días</option><option value="meses">Meses</option></select></div>
+          </div>
         </div>
 
         <div class="form-section">
@@ -520,8 +671,8 @@
           </div>
           <div style="clear:both"></div>
           <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
-            <button class="btn btn-primary" onclick="emitir()">Emitir factura</button>
-            <span style="font-size:12px;color:var(--muted)">Se asignará secuencial y clave de acceso automáticamente.</span>
+            <button class="btn btn-primary" type="submit">Enviar comprobante</button>
+            <span style="font-size:12px;color:var(--muted)" id="emisionResponse" aria-live="polite">Se asignará secuencial y clave de acceso automáticamente.</span>
           </div>
           <div class="progress-box" id="progressBox">
             <strong>Flujo de emisión</strong>
@@ -533,48 +684,167 @@
             </div>
           </div>
         </div>
+        </form>
       </section>
 
       <!-- ===== VIEW: CATÁLOGO ===== -->
       <section class="view" id="view-catalogo">
         <div class="page-head">
-          <h1>Catálogo</h1>
-          <p>Productos y servicios para autocompletar líneas de comprobantes.</p>
+          <div class="platform-toolbar">
+            <div><h1>Productos y servicios</h1><p>Catálogo de autocompletado de Hangaroa S.A.; no representa inventario.</p></div>
+            <button class="btn btn-primary" type="button" id="addProductButton" data-create-company="products" hidden>＋ Nuevo producto</button>
+          </div>
         </div>
-        <div class="panel">
-          <table>
-            <thead>
-              <tr>
-                <th>Código</th>
-                <th>Descripción</th>
-                <th>Precio</th>
-                <th>Impuesto</th>
-              </tr>
-            </thead>
-            <tbody id="catalogoBody"></tbody>
-          </table>
-        </div>
+        <div class="panel" id="productsTable"></div>
       </section>
 
       <!-- ===== VIEW: CONFIGURACIÓN ===== -->
       <section class="view" id="view-config">
         <div class="page-head">
-          <h1>Configuración</h1>
-          <p>Certificado digital y parámetros de la empresa.</p>
+          <h1>Empresa y certificado</h1>
+          <p>Datos fiscales y de contacto de Hangaroa S.A.</p>
         </div>
         <div class="form-section">
-          <h3>Certificado digital (.p12)</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:10px">
-            Certificado vigente hasta <strong>15/08/2027</strong>. Almacenado de forma cifrada.
-          </p>
-          <button class="btn">Reemplazar certificado</button>
+          <form id="issuerSettingsForm">
+            <h3>Datos tributarios</h3>
+            <div class="form-row">
+              <div class="field"><label>RUC (no editable)</label><input value="0999999999001" readonly></div>
+              <div class="field"><label>Razón social</label><input value="Hangaroa S.A." readonly></div>
+              <div class="field"><label>Estado del emisor (solo plataforma)</label><input value="Activo" readonly></div>
+              <div class="field"><label>Nombre comercial</label><input name="nombre_comercial" value="Hangaroa" required></div>
+              <div class="field"><label>Correo de respuesta</label><input name="email_reply_to" type="email" value="facturacion@hangaroa.ec"></div>
+              <div class="field"><label>Dirección matriz</label><input name="direccion_matriz" value="Av. Amazonas N34-120, Quito" required></div>
+              <div class="field"><label>Contribuyente especial</label><input name="contribuyente_especial" value=""></div>
+              <div class="field"><label>Agente de retención</label><input name="agente_retencion" value=""></div>
+              <div class="field"><label>Ambiente SRI</label><select name="ambiente"><option value="pruebas" selected>Pruebas</option><option value="produccion">Producción</option></select></div>
+            </div>
+            <div class="filters" style="margin:12px 0">
+              <label><input type="checkbox" name="obligado_contabilidad" checked> Obligado a llevar contabilidad</label>
+              <label><input type="checkbox" name="contribuyente_rimpe"> Contribuyente RIMPE</label>
+            </div>
+            <button class="btn btn-primary" type="submit">Guardar datos fiscales</button>
+            <span class="platform-note" id="issuerSaveNotice" aria-live="polite"></span>
+          </form>
         </div>
         <div class="form-section">
-          <h3>Ambiente SRI</h3>
-          <p style="font-size:13px;color:var(--muted)">
-            Actualmente en <strong>pruebas</strong>. El cambio a producción lo realiza el Administrador de Plataforma.
-          </p>
+          <h3>Certificado digital</h3>
+          <p class="platform-note">La contraseña se envía para guardarse cifrada y nunca vuelve a mostrarse.</p>
+          <div class="cards">
+            <div class="card"><div class="card-label">Archivo</div><div class="card-value" style="font-size:15px" id="certificateName">certificado_hangaroa.p12</div></div>
+            <div class="card"><div class="card-label">Válido hasta</div><div class="card-value" style="font-size:15px" id="certificateExpiry">15/08/2027</div></div>
+            <div class="card"><div class="card-label">Última verificación</div><div class="card-value" style="font-size:15px" id="certificateVerified">23/12/2026</div></div>
+          </div>
+          <p class="platform-note" id="certificateSubject">Titular: Hangaroa S.A. · Última actualización: 23/12/2026</p>
+          <form id="certificateForm">
+            <div class="form-row">
+              <div class="field"><label>Nuevo certificado (.p12)</label><input name="certificateFile" type="file" accept=".p12" required></div>
+              <div class="field"><label>Contraseña del certificado</label><input name="certificatePassword" type="password" autocomplete="new-password" required></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Cargar y verificar</button>
+            <span class="platform-note" id="certificateSaveNotice" aria-live="polite"></span>
+          </form>
         </div>
+      </section>
+
+      <section class="view" id="view-establecimientos">
+        <div class="page-head"><h1>Establecimientos</h1><p>Locales asociados únicamente a Hangaroa S.A.</p></div>
+        <div class="platform-toolbar"><h2>Locales</h2><button class="btn btn-primary" type="button" data-create-company="establishments">＋ Nuevo establecimiento</button></div>
+        <div class="panel" id="establishmentsTable"></div>
+      </section>
+
+      <section class="view" id="view-puntos">
+        <div class="page-head"><h1>Puntos de emisión</h1><p>Cajas y puntos vinculados a los establecimientos de la empresa.</p></div>
+        <div class="platform-toolbar"><h2>Puntos</h2><button class="btn btn-primary" type="button" data-create-company="points">＋ Nuevo punto</button></div>
+        <div class="panel" id="pointsTable"></div>
+      </section>
+
+      <section class="view" id="view-secuenciales">
+        <div class="page-head"><h1>Secuenciales</h1><p>Consulta y ajuste del último número por punto y tipo de comprobante.</p></div>
+        <div class="platform-toolbar"><h2>Numeración</h2><button class="btn btn-primary" type="button" data-create-company="sequences">＋ Configurar secuencial</button></div>
+        <div class="panel" id="sequencesTable"></div>
+      </section>
+
+      <section class="view" id="view-usuarios">
+        <div class="page-head"><h1>Usuarios y roles</h1><p>Acceso de usuarios pertenecientes a Hangaroa S.A.</p></div>
+        <div class="platform-toolbar"><h2>Usuarios</h2><button class="btn btn-primary" type="button" data-create-company="users">＋ Nuevo usuario</button></div>
+        <p class="platform-note">Solo se pueden asignar los roles Administrador de empresa y Operador. El rol de plataforma no está disponible.</p>
+        <div class="panel" id="usersTable"></div>
+      </section>
+
+      <section class="view" id="view-api-keys">
+        <div class="page-head"><h1>API keys</h1><p>Llaves de integración para ERP, POS y comercio electrónico de este emisor.</p></div>
+        <div class="platform-toolbar"><h2>Integraciones</h2><button class="btn btn-primary" type="button" data-create-company="apiKeys">＋ Crear API key</button></div>
+        <p class="platform-note">Se muestra el prefijo de cada llave, nunca el secreto completo. Las llaves revocadas no se pueden reactivar.</p>
+        <p class="platform-note" id="apiKeyNotice" aria-live="polite"></p>
+        <div class="panel" id="apiKeysTable"></div>
+      </section>
+
+      <!-- ===== VIEW: ADMINISTRACIÓN DE PLATAFORMA ===== -->
+      <section class="view" id="view-plataforma">
+        <div class="page-head">
+          <h1>Administración de plataforma</h1>
+          <p>Gestión global de empresas, emisores, parámetros, catálogos oficiales y monitoreo.</p>
+        </div>
+        <nav class="platform-tabs" aria-label="Administración de plataforma">
+          <button type="button" class="platform-tab active" data-platform-tab="overview">Resumen</button>
+          <button type="button" class="platform-tab" data-platform-tab="tenants">Empresas</button>
+          <button type="button" class="platform-tab" data-platform-tab="issuers">Emisores</button>
+          <button type="button" class="platform-tab" data-platform-tab="config">Configuración global</button>
+          <button type="button" class="platform-tab" data-platform-tab="catalogs">Catálogos SRI</button>
+          <button type="button" class="platform-tab" data-platform-tab="audit">Auditoría</button>
+        </nav>
+
+        <section class="platform-panel active" data-platform-panel="overview">
+          <div class="cards">
+            <div class="card"><div class="card-label">Empresas registradas</div><div class="card-value" id="platformTenantCount">0</div><div class="card-sub">Tenants en la plataforma</div></div>
+            <div class="card"><div class="card-label">Empresas activas</div><div class="card-value success" id="platformActiveCount">0</div><div class="card-sub">Con servicio habilitado</div></div>
+            <div class="card"><div class="card-label">Eventos recientes</div><div class="card-value" id="platformAuditCount">0</div><div class="card-sub">Registros de auditoría</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Empresas</h2><button class="btn btn-sm" type="button" data-open-platform-tab="tenants">Gestionar empresas</button></div>
+            <div id="platformOverviewTenants"></div>
+          </div>
+          <div class="panel platform-audit">
+            <div class="panel-head"><h2>Actividad administrativa reciente</h2><button class="btn btn-sm" type="button" data-open-platform-tab="audit">Ver auditoría</button></div>
+            <div id="platformOverviewAudit"></div>
+          </div>
+        </section>
+
+        <section class="platform-panel" data-platform-panel="tenants">
+          <div class="platform-toolbar"><h2>Empresas (tenants)</h2><button class="btn btn-primary" type="button" data-create-entity="tenants">＋ Nueva empresa</button></div>
+          <p class="platform-note">Administra el nombre y el estado de cada empresa cliente.</p>
+          <div class="panel" id="platformTenantsTable"></div>
+        </section>
+
+        <section class="platform-panel" data-platform-panel="issuers">
+          <div class="platform-toolbar"><h2>Emisores</h2><button class="btn btn-primary" type="button" data-create-entity="issuers">＋ Registrar emisor</button></div>
+          <p class="platform-note">Acceso limitado a RUC, razón social, ambiente y estado. Los certificados digitales y sus claves no se muestran ni se administran aquí.</p>
+          <div class="panel" id="platformIssuersTable"></div>
+        </section>
+
+        <section class="platform-panel" data-platform-panel="config">
+          <div class="platform-toolbar"><h2>Configuración global</h2><button class="btn btn-primary" type="button" data-create-entity="systemConfig">＋ Nuevo parámetro</button></div>
+          <p class="platform-note">Parámetros de integración y operación global. Las credenciales de servicios no se exponen en la interfaz.</p>
+          <div class="panel" id="platformConfigTable"></div>
+        </section>
+
+        <section class="platform-panel" data-platform-panel="catalogs">
+          <div class="platform-toolbar">
+            <h2>Catálogos oficiales del SRI</h2>
+            <div class="filters">
+              <select id="platformCatalogSelect" aria-label="Seleccionar catálogo"></select>
+              <button class="btn btn-primary" type="button" data-create-catalog>＋ Nuevo registro</button>
+            </div>
+          </div>
+          <p class="platform-note">Administra códigos, vigencias y tarifas de las tablas catálogo definidas en el modelo de datos.</p>
+          <div class="panel" id="platformCatalogTable"></div>
+        </section>
+
+        <section class="platform-panel" data-platform-panel="audit">
+          <div class="platform-toolbar"><h2>Auditoría y monitoreo</h2></div>
+          <p class="platform-note">Consulta eventos administrativos. Esta vista no incluye contenido de comprobantes, datos tributarios ni cargas útiles de auditoría.</p>
+          <div class="panel" id="platformAuditTable"></div>
+        </section>
       </section>
 
     </div><!-- /content -->
@@ -595,12 +865,76 @@
       <div class="detail-grid" id="detailGrid"></div>
       <h4 style="font-size:12.5px;font-weight:600;margin-bottom:6px">Línea de tiempo</h4>
       <ul class="timeline" id="timeline"></ul>
+      <div id="documentArtifacts" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+        <button class="btn btn-sm" type="button" id="downloadSignedXml">Descargar XML firmado</button>
+        <button class="btn btn-sm" type="button" id="downloadAuthorizedXml">Descargar XML autorizado</button>
+        <button class="btn btn-sm" type="button" id="downloadRide">Descargar RIDE (PDF)</button>
+      </div>
+      <div id="emailHistorySection" style="margin:14px 0">
+        <h4 style="font-size:12.5px;font-weight:600;margin-bottom:6px">Envíos de correo</h4>
+        <div id="emailHistory"></div>
+        <button class="btn btn-sm" type="button" id="resendEmail">Reenviar XML + RIDE</button>
+        <span class="platform-note" id="resendEmailNotice" aria-live="polite"></span>
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-sm">Descargar XML</button>
-        <button class="btn btn-sm">Descargar RIDE</button>
-        <button class="btn btn-sm">Reenviar correo</button>
+        <span class="platform-note">Los archivos de esta maqueta son demostrativos y no sustituyen los documentos oficiales emitidos por el SRI.</span>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="platformModal">
+  <div class="modal platform-modal">
+    <div class="modal-head">
+      <div><h3 id="platformModalTitle">Editar registro</h3><div class="platform-note" id="platformModalNote"></div></div>
+      <button class="modal-close" type="button" onclick="closePlatformModal()">×</button>
+    </div>
+    <form class="modal-body" id="platformForm">
+      <div class="platform-form-grid" id="platformFormFields"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn" type="button" onclick="closePlatformModal()">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="companyModal">
+  <div class="modal platform-modal">
+    <div class="modal-head">
+      <div><h3 id="companyModalTitle">Editar registro</h3><div class="platform-note">Cambios limitados a Hangaroa S.A.</div></div>
+      <button class="modal-close" type="button" onclick="closeCompanyModal()">×</button>
+    </div>
+    <form class="modal-body" id="companyForm">
+      <div class="platform-form-grid" id="companyFormFields"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn" type="button" onclick="closeCompanyModal()">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="receiverModal">
+  <div class="modal platform-modal">
+    <div class="modal-head">
+      <div><h3 id="receiverModalTitle">Nuevo receptor</h3><div class="platform-note">Registro de receptor para Hangaroa S.A.</div></div>
+      <button class="modal-close" type="button" onclick="closeReceiverModal()">×</button>
+    </div>
+    <form class="modal-body" id="receiverForm">
+      <div class="platform-form-grid">
+        <label class="field"><span>Tipo de identificación</span><select name="tipo_identificacion" required><option value="04">RUC (04)</option><option value="05">Cédula (05)</option><option value="06">Pasaporte (06)</option><option value="07">Consumidor final (07)</option></select></label>
+        <label class="field"><span>Identificación</span><input name="identificacion" required maxlength="20"></label>
+        <label class="field"><span>Razón social</span><input name="razon_social" required maxlength="300"></label>
+        <label class="field"><span>Dirección</span><input name="direccion"></label>
+        <label class="field"><span>Correo</span><input name="email" type="email" maxlength="255"></label>
+        <label class="field"><span>Teléfono</span><input name="telefono" maxlength="20"></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn" type="button" onclick="closeReceiverModal()">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar receptor</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -609,22 +943,284 @@
      DATOS QUEMADOS
      ============================================================ */
   const DOCS = [
-    { id: 'd1', tipo: 'factura', sec: '000000042', receptor: 'Luis Alberto Vera', ident: '0912345678', fecha: '18/12/2026', total: 115.00, estado: 'autorizado', ambiente: 'pruebas' },
+    { id: 'd1', tipo: 'factura', sec: '000000042', receptor: 'Luis Alberto Vera', ident: '0912345678', email: 'luis.vera@ejemplo.ec', fecha: '18/12/2026', total: 115.00, estado: 'autorizado', ambiente: 'pruebas', emailAttempts: [{ fecha_envio: '18/12/2026 10:34', destinatario: 'luis.vera@ejemplo.ec', estado: 'enviado', error: '' }] },
     { id: 'd2', tipo: 'factura', sec: '000000041', receptor: 'María Fernanda León', ident: '0923456789', fecha: '17/12/2026', total: 230.00, estado: 'pendiente', ambiente: 'pruebas' },
-    { id: 'd3', tipo: 'nota_credito', sec: '000000003', receptor: 'Carlos Andrade', ident: '0934567890', fecha: '17/12/2026', total: 46.00, estado: 'autorizado', ambiente: 'pruebas' },
+    { id: 'd3', tipo: 'nota_credito', sec: '000000003', receptor: 'Carlos Andrade', ident: '0934567890', email: 'carlos.andrade@ejemplo.ec', fecha: '17/12/2026', total: 46.00, estado: 'autorizado', ambiente: 'pruebas', emailAttempts: [] },
     { id: 'd4', tipo: 'factura', sec: '000000040', receptor: 'Consumidor final', ident: '9999999999999', fecha: '16/12/2026', total: 57.50, estado: 'rechazado', ambiente: 'pruebas' },
     { id: 'd5', tipo: 'guia_remision', sec: '000000008', receptor: 'Transportes del Pacífico', ident: '0991112223001', fecha: '16/12/2026', total: 0, estado: 'en_cola', ambiente: 'pruebas' },
-    { id: 'd6', tipo: 'retencion', sec: '000000004', receptor: 'Distribuidora Andina', ident: '0992223334001', fecha: '15/12/2026', total: 120.00, estado: 'autorizado', ambiente: 'pruebas' },
+    { id: 'd6', tipo: 'retencion', sec: '000000004', receptor: 'Distribuidora Andina', ident: '0992223334001', email: 'tributacion@andina.ejemplo', fecha: '15/12/2026', total: 120.00, estado: 'autorizado', ambiente: 'pruebas', emailAttempts: [{ fecha_envio: '15/12/2026 14:01', destinatario: 'tributacion@andina.ejemplo', estado: 'error', error: 'Buzón temporalmente no disponible' }] },
     { id: 'd7', tipo: 'factura', sec: '000000039', receptor: 'Ana Cristina Mora', ident: '0945678901', fecha: '15/12/2026', total: 345.00, estado: 'no_autorizado', ambiente: 'pruebas' },
-    { id: 'd8', tipo: 'nota_debito', sec: '000000002', receptor: 'Jorge Luis Paredes', ident: '0956789012', fecha: '14/12/2026', total: 80.00, estado: 'autorizado', ambiente: 'pruebas' }
+    { id: 'd8', tipo: 'nota_debito', sec: '000000002', receptor: 'Jorge Luis Paredes', ident: '0956789012', email: 'jorge.paredes@ejemplo.ec', fecha: '14/12/2026', total: 80.00, estado: 'autorizado', ambiente: 'pruebas', emailAttempts: [] }
+  ];
+
+  const RECEIVERS = [
+    { id: 'receiver-1', tipo_identificacion: '05', identificacion: '0912345678', razon_social: 'Luis Alberto Vera', direccion: 'Quito', email: 'luis.vera@ejemplo.ec', telefono: '0991234567' },
+    { id: 'receiver-2', tipo_identificacion: '04', identificacion: '0992223334001', razon_social: 'Distribuidora Andina', direccion: 'Guayaquil', email: 'tributacion@andina.ejemplo', telefono: '042345678' },
+    { id: 'receiver-3', tipo_identificacion: '05', identificacion: '0934567890', razon_social: 'Carlos Andrade', direccion: 'Cuenca', email: 'carlos.andrade@ejemplo.ec', telefono: '' }
   ];
 
   const PRODUCTOS = [
-    { codigo: 'PROD-001', desc: 'Servicio de soporte técnico mensual', precio: 100.00, impuesto: 'IVA 15%' },
-    { codigo: 'PROD-002', desc: 'Licencia de software anual', precio: 250.00, impuesto: 'IVA 15%' },
-    { codigo: 'PROD-003', desc: 'Consultoría por hora', precio: 45.00, impuesto: 'IVA 15%' },
-    { codigo: 'SERV-004', desc: 'Capacitación en sitio', precio: 180.00, impuesto: 'IVA 15%' }
+    { codigo_principal: 'PROD-001', codigo_auxiliar: 'SOP-001', descripcion: 'Servicio de soporte técnico mensual', unidad_medida: 'Servicio', precio_unitario: 100.00, codigo_impuesto_default: '2', codigo_porcentaje_default: '4', activo: true },
+    { codigo_principal: 'PROD-002', codigo_auxiliar: 'LIC-001', descripcion: 'Licencia de software anual', unidad_medida: 'Unidad', precio_unitario: 250.00, codigo_impuesto_default: '2', codigo_porcentaje_default: '4', activo: true },
+    { codigo_principal: 'PROD-003', codigo_auxiliar: '', descripcion: 'Consultoría por hora', unidad_medida: 'Hora', precio_unitario: 45.00, codigo_impuesto_default: '2', codigo_porcentaje_default: '4', activo: true },
+    { codigo_principal: 'SERV-004', codigo_auxiliar: '', descripcion: 'Capacitación en sitio', unidad_medida: 'Servicio', precio_unitario: 180.00, codigo_impuesto_default: '2', codigo_porcentaje_default: '4', activo: true }
   ];
+
+  const companyData = {
+    issuer: {
+      ruc: '0999999999001',
+      razon_social: 'Hangaroa S.A.',
+      nombre_comercial: 'Hangaroa',
+      direccion_matriz: 'Av. Amazonas N34-120, Quito',
+      email_reply_to: 'facturacion@hangaroa.ec',
+      obligado_contabilidad: true,
+      contribuyente_especial: '',
+      agente_retencion: '',
+      contribuyente_rimpe: false,
+      ambiente: 'pruebas',
+      estado: 'activo',
+      certificado_nombre: 'certificado_hangaroa.p12',
+      certificado_valido_hasta: '15/08/2027',
+      certificado_sujeto: 'Hangaroa S.A.',
+      fecha_verificacion: '23/12/2026',
+      certificado_updated_at: '23/12/2026'
+    },
+    establishments: [
+      { id: 'est-1', codigo: '001', direccion: 'Av. Amazonas N34-120, Quito', estado: 'activo' },
+      { id: 'est-2', codigo: '002', direccion: 'Av. 9 de Octubre 1200, Guayaquil', estado: 'activo' }
+    ],
+    points: [
+      { id: 'point-1', establecimiento_id: 'est-1', codigo: '001', descripcion: 'Matriz - Caja principal', estado: 'activo' },
+      { id: 'point-2', establecimiento_id: 'est-2', codigo: '001', descripcion: 'Sucursal Guayaquil', estado: 'activo' }
+    ],
+    sequences: [
+      { punto_emision_id: 'point-1', tipo_comprobante: '01', ultimo_secuencial: 42, updated_at: '2026-12-23' },
+      { punto_emision_id: 'point-1', tipo_comprobante: '04', ultimo_secuencial: 3, updated_at: '2026-12-17' },
+      { punto_emision_id: 'point-2', tipo_comprobante: '01', ultimo_secuencial: 18, updated_at: '2026-12-22' }
+    ],
+    users: [
+      { id: 'user-1', email: 'camila@hangaroa.ec', activo: true, roles: ['administrador_empresa', 'operador'], last_login: '2026-12-23 09:12' },
+      { id: 'user-2', email: 'luis@hangaroa.ec', activo: true, roles: ['operador'], last_login: '2026-12-22 16:40' }
+    ],
+    apiKeys: [
+      { nombre: 'ERP de ventas', key_prefix: 'hk_live_a81f', activo: true, ultimo_uso: '2026-12-23 08:54', revocado_en: '' },
+      { nombre: 'POS Matriz', key_prefix: 'hk_live_d203', activo: false, ultimo_uso: '2026-11-18 17:20', revocado_en: '2026-11-20' }
+    ]
+  };
+
+  const companySchemas = {
+    establishments: {
+      title: 'Establecimiento',
+      fields: [
+        { name: 'codigo', label: 'Código (3 dígitos)', required: true, maxLength: 3, pattern: '\\d{3}' },
+        { name: 'direccion', label: 'Dirección', type: 'textarea', required: true },
+        { name: 'estado', label: 'Estado', type: 'select', options: ['activo', 'inactivo'], required: true }
+      ]
+    },
+    points: {
+      title: 'Punto de emisión',
+      fields: [
+        { name: 'establecimiento_id', label: 'Establecimiento', type: 'select', optionsFrom: 'establishments', required: true },
+        { name: 'codigo', label: 'Código (3 dígitos)', required: true, maxLength: 3, pattern: '\\d{3}' },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'estado', label: 'Estado', type: 'select', options: ['activo', 'inactivo'], required: true }
+      ]
+    },
+    sequences: {
+      title: 'Secuencial',
+      fields: [
+        { name: 'punto_emision_id', label: 'Punto de emisión', type: 'select', optionsFrom: 'points', required: true },
+        { name: 'tipo_comprobante', label: 'Tipo de comprobante', type: 'select', options: ['01 - Factura', '04 - Nota de crédito', '05 - Nota de débito', '06 - Guía de remisión', '07 - Retención'], optionValues: ['01', '04', '05', '06', '07'], required: true },
+        { name: 'ultimo_secuencial', label: 'Último secuencial', type: 'number', required: true, min: 0 }
+      ]
+    },
+    users: {
+      title: 'Usuario',
+      fields: [
+        { name: 'email', label: 'Correo', type: 'email', required: true },
+        { name: 'roles', label: 'Roles de empresa', type: 'checks', options: [
+          { value: 'administrador_empresa', label: 'Administrador de empresa' },
+          { value: 'operador', label: 'Operador' }
+        ] },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    apiKeys: {
+      title: 'API key',
+      fields: [{ name: 'nombre', label: 'Nombre de integración', required: true }]
+    },
+    products: {
+      title: 'Producto o servicio',
+      fields: [
+        { name: 'codigo_principal', label: 'Código principal', required: true },
+        { name: 'codigo_auxiliar', label: 'Código auxiliar' },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'unidad_medida', label: 'Unidad de medida', required: true },
+        { name: 'precio_unitario', label: 'Precio unitario', type: 'number', required: true, min: 0, step: '0.000001' },
+        { name: 'codigo_impuesto_default', label: 'Código de impuesto', required: true },
+        { name: 'codigo_porcentaje_default', label: 'Código de porcentaje', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    }
+  };
+
+  const platformData = {
+    tenants: [
+      { id: 'tenant-1', nombre: 'Hangaroa S.A.', estado: 'activo', creado_en: '2026-01-12' },
+      { id: 'tenant-2', nombre: 'Andina Logistics Cía. Ltda.', estado: 'activo', creado_en: '2026-03-04' }
+    ],
+    issuers: [
+      { tenant_id: 'tenant-1', ruc: '0999999999001', razon_social: 'Hangaroa S.A.', ambiente: 'pruebas', estado: 'activo' },
+      { tenant_id: 'tenant-2', ruc: '0998888888001', razon_social: 'Andina Logistics Cía. Ltda.', ambiente: 'produccion', estado: 'activo' }
+    ],
+    systemConfig: [
+      { clave: 'sri.endpoint.recepcion.pruebas', valor: 'https://celcer.sri.gob.ec/comprobantes-electronicos-ws/RecepcionComprobantesOffline', descripcion: 'Endpoint SOAP de recepción para pruebas' },
+      { clave: 'sri.timeout_segundos', valor: '30', descripcion: 'Tiempo máximo de espera de respuesta del SRI' },
+      { clave: 'sri.reintentos', valor: '3', descripcion: 'Cantidad de reintentos de envío' },
+      { clave: 'email.proveedor', valor: 'Brevo', descripcion: 'Proveedor global de correo (sin credenciales)' }
+    ],
+    catalogs: {
+      catalogo_impuestos: [
+        { codigo_impuesto: '2', nombre: 'IVA', descripcion: 'Impuesto al Valor Agregado', activo: true },
+        { codigo_impuesto: '1', nombre: 'Renta', descripcion: 'Impuesto a la Renta', activo: true }
+      ],
+      catalogo_tarifas_impuesto: [
+        { impuesto_id: '2', codigo_porcentaje: '4', descripcion: 'IVA 15%', porcentaje: '15.00', vigente_desde: '2024-04-01', vigente_hasta: '', activo: true },
+        { impuesto_id: '2', codigo_porcentaje: '0', descripcion: 'IVA 0%', porcentaje: '0.00', vigente_desde: '2024-04-01', vigente_hasta: '', activo: true }
+      ],
+      catalogo_retenciones: [
+        { tipo: 'RENTA', codigo: '303', descripcion: 'Honorarios profesionales', porcentaje: '10.00', vigente_desde: '2026-01-01', vigente_hasta: '', activo: true }
+      ],
+      catalogo_documentos_sustento: [
+        { codigo: '01', descripcion: 'Factura', activo: true },
+        { codigo: '03', descripcion: 'Liquidación de compra de bienes y prestación de servicios', activo: true }
+      ],
+      catalogo_formas_pago: [
+        { codigo: '01', descripcion: 'Sin utilización del sistema financiero', activo: true },
+        { codigo: '20', descripcion: 'Otros con utilización del sistema financiero', activo: true }
+      ],
+      catalogo_motivos_traslado: [
+        { codigo: '01', descripcion: 'Venta', activo: true },
+        { codigo: '04', descripcion: 'Traslado entre establecimientos', activo: true }
+      ],
+      catalogo_tipos_identificacion: [
+        { codigo: '04', descripcion: 'RUC', longitud: '13', regex_validacion: '^\\d{13}$', activo: true },
+        { codigo: '05', descripcion: 'Cédula', longitud: '10', regex_validacion: '^\\d{10}$', activo: true }
+      ]
+    },
+    audit: [
+      { creado_en: '2026-12-23 09:14', tenant_id: 'tenant-1', accion: 'actualizar', recurso: 'sistema_config', exitoso: true, duracion_ms: 42 },
+      { creado_en: '2026-12-22 16:40', tenant_id: 'tenant-2', accion: 'cambiar_estado', recurso: 'emisores', exitoso: true, duracion_ms: 35 },
+      { creado_en: '2026-12-22 10:03', tenant_id: 'tenant-1', accion: 'autenticacion', recurso: 'usuarios', exitoso: false, duracion_ms: 18 }
+    ]
+  };
+
+  const platformSchemas = {
+    tenants: {
+      title: 'Empresa',
+      fields: [
+        { name: 'nombre', label: 'Nombre de empresa', required: true },
+        { name: 'estado', label: 'Estado', type: 'select', options: ['activo', 'suspendido'], required: true }
+      ]
+    },
+    issuers: {
+      title: 'Emisor',
+      fields: [
+        { name: 'tenant_id', label: 'Empresa', type: 'select', optionsFrom: 'tenants', required: true },
+        { name: 'ruc', label: 'RUC', required: true },
+        { name: 'razon_social', label: 'Razón social', required: true },
+        { name: 'ambiente', label: 'Ambiente', type: 'select', options: ['pruebas', 'produccion'], required: true },
+        { name: 'estado', label: 'Estado', type: 'select', options: ['activo', 'suspendido'], required: true }
+      ]
+    },
+    systemConfig: {
+      title: 'Parámetro global',
+      fields: [
+        { name: 'clave', label: 'Clave', required: true },
+        { name: 'valor', label: 'Valor', type: 'textarea', required: true },
+        { name: 'descripcion', label: 'Descripción', type: 'textarea', required: true }
+      ]
+    },
+    catalogo_impuestos: {
+      title: 'Impuesto',
+      fields: [
+        { name: 'codigo_impuesto', label: 'Código de impuesto', required: true },
+        { name: 'nombre', label: 'Nombre', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_tarifas_impuesto: {
+      title: 'Tarifa de impuesto',
+      fields: [
+        { name: 'impuesto_id', label: 'Impuesto', type: 'select', optionsFrom: 'taxes', required: true },
+        { name: 'codigo_porcentaje', label: 'Código de porcentaje', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'porcentaje', label: 'Porcentaje', type: 'number', required: true },
+        { name: 'vigente_desde', label: 'Vigente desde', type: 'date', required: true },
+        { name: 'vigente_hasta', label: 'Vigente hasta', type: 'date' },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_retenciones: {
+      title: 'Retención',
+      fields: [
+        { name: 'tipo', label: 'Tipo', required: true },
+        { name: 'codigo', label: 'Código', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'porcentaje', label: 'Porcentaje', type: 'number', required: true },
+        { name: 'vigente_desde', label: 'Vigente desde', type: 'date', required: true },
+        { name: 'vigente_hasta', label: 'Vigente hasta', type: 'date' },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_documentos_sustento: {
+      title: 'Documento de sustento',
+      fields: [
+        { name: 'codigo', label: 'Código', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_formas_pago: {
+      title: 'Forma de pago',
+      fields: [
+        { name: 'codigo', label: 'Código', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_motivos_traslado: {
+      title: 'Motivo de traslado',
+      fields: [
+        { name: 'codigo', label: 'Código', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    },
+    catalogo_tipos_identificacion: {
+      title: 'Tipo de identificación',
+      fields: [
+        { name: 'codigo', label: 'Código', required: true },
+        { name: 'descripcion', label: 'Descripción', required: true },
+        { name: 'longitud', label: 'Longitud', type: 'number', required: true },
+        { name: 'regex_validacion', label: 'Expresión de validación', required: true },
+        { name: 'activo', label: 'Activo', type: 'checkbox' }
+      ]
+    }
+  };
+
+  const catalogLabels = {
+    catalogo_impuestos: 'Impuestos',
+    catalogo_tarifas_impuesto: 'Tarifas de impuestos',
+    catalogo_retenciones: 'Retenciones',
+    catalogo_documentos_sustento: 'Documentos de sustento',
+    catalogo_formas_pago: 'Formas de pago',
+    catalogo_motivos_traslado: 'Motivos de traslado',
+    catalogo_tipos_identificacion: 'Tipos de identificación'
+  };
+  let editingPlatformRecord = null;
+  let activeProfile = null;
 
   /* ============================================================
      NAVEGACIÓN
@@ -638,6 +1234,861 @@
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.addEventListener('click', () => go(btn.dataset.view));
   });
+
+  /* ============================================================
+     SELECCIÓN DE PERFIL
+     ============================================================ */
+  const perfiles = {
+    administrador_empresa: { nombre: 'Camila Mendoza', iniciales: 'CM', etiqueta: 'Administrador de empresa' },
+    operador: { nombre: 'Camila Mendoza', iniciales: 'CM', etiqueta: 'Operador' },
+    administrador_plataforma: { nombre: 'Sofía Torres', iniciales: 'ST', etiqueta: 'Administrador de plataforma' }
+  };
+
+  function startSession(profile) {
+    activeProfile = profile;
+    const user = perfiles[profile];
+    document.getElementById('profileGate').hidden = true;
+    document.querySelector('.app').hidden = false;
+    document.getElementById('sessionName').textContent = user.nombre;
+    document.getElementById('sessionAvatar').textContent = user.iniciales;
+    document.getElementById('sessionRole').textContent = user.etiqueta;
+
+    const isPlatformAdmin = profile === 'administrador_plataforma';
+    const isCompanyAdmin = profile === 'administrador_empresa';
+    const isOperator = profile === 'operador';
+    document.querySelector('.sidebar').hidden = isPlatformAdmin;
+    document.querySelector('.topbar-left').hidden = isPlatformAdmin;
+    document.querySelector('[data-view="config"]').hidden = profile === 'operador';
+    document.querySelectorAll('.admin-nav-item').forEach(item => { item.hidden = !isCompanyAdmin; });
+    document.querySelectorAll('.operator-nav-item').forEach(item => { item.hidden = !isOperator; });
+    document.getElementById('addProductButton').hidden = !isCompanyAdmin;
+    document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+    if (isPlatformAdmin) {
+      document.getElementById('view-plataforma').classList.add('active');
+      selectPlatformTab('overview');
+      renderPlatform();
+    } else {
+      updateEnvironmentBadge(companyData.issuer.ambiente);
+      document.getElementById('view-dashboard').classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      document.querySelector('[data-view="dashboard"]').classList.add('active');
+      if (isCompanyAdmin) renderAdminCompany();
+      if (isOperator) {
+        renderCatalogo(false);
+        renderReceivers();
+        initializeEmissionForm();
+      }
+    }
+  }
+
+  function switchProfile() {
+    document.querySelector('.app').hidden = true;
+    document.getElementById('profileGate').hidden = false;
+  }
+
+  document.querySelectorAll('.profile-option').forEach(option => {
+    option.addEventListener('click', () => startSession(option.dataset.profile));
+  });
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function selectPlatformTab(tab) {
+    document.querySelectorAll('.platform-tab').forEach(button => {
+      button.classList.toggle('active', button.dataset.platformTab === tab);
+    });
+    document.querySelectorAll('.platform-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.dataset.platformPanel === tab);
+    });
+  }
+
+  function isSensitiveConfigValue(record) {
+    return /secret|password|token|api[_-]?key|credential/i.test(record.clave || '');
+  }
+
+  function platformTableMarkup(fields, rows, entity, options) {
+    const readOnly = options && options.readOnly;
+    if (!rows.length) return '<div style="padding:24px;text-align:center;color:var(--muted)">Sin registros</div>';
+    const headers = fields.map(field => `<th>${escapeHtml(field.label)}</th>`).join('');
+    const body = rows.map((row, index) => {
+      const cells = fields.map(field => {
+        let value = row[field.name];
+        if (field.name === 'tenant_id') {
+          value = platformData.tenants.find(tenant => tenant.id === value);
+          value = value ? value.nombre : row[field.name];
+        } else if (field.name === 'impuesto_id') {
+          const tax = platformData.catalogs.catalogo_impuestos.find(item => item.codigo_impuesto === value);
+          value = tax ? tax.nombre : value;
+        }
+        if (entity === 'systemConfig' && field.name === 'valor' && isSensitiveConfigValue(row)) {
+          value = '••••••••';
+        } else if (typeof value === 'boolean') {
+          value = value
+            ? '<span class="badge autorizado">Activo</span>'
+            : '<span class="badge rechazado">Inactivo</span>';
+        } else if (field.name === 'estado') {
+          const active = value === 'activo';
+          value = `<span class="badge ${active ? 'autorizado' : 'rechazado'}">${active ? 'Activo' : 'Suspendido'}</span>`;
+        } else {
+          value = escapeHtml(value);
+        }
+        return `<td>${value}</td>`;
+      }).join('');
+      const actions = readOnly ? '' : `<td><div class="platform-actions">
+        <button class="btn btn-sm" type="button" data-platform-action="edit" data-entity="${entity}" data-index="${index}">Editar</button>
+        ${fields.some(field => field.name === 'estado' || field.name === 'activo')
+          ? `<button class="btn btn-sm" type="button" data-platform-action="toggle" data-entity="${entity}" data-index="${index}">Cambiar estado</button>`
+          : ''}
+      </div></td>`;
+      return `<tr>${cells}${actions}</tr>`;
+    }).join('');
+    return `<table><thead><tr>${headers}${readOnly ? '' : '<th>Acciones</th>'}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function platformEntityRows(entity) {
+    if (entity === 'tenants' || entity === 'issuers' || entity === 'systemConfig') return platformData[entity];
+    return platformData.catalogs[entity];
+  }
+
+  function platformEntitySchema(entity) {
+    if (platformSchemas[entity]) return platformSchemas[entity];
+    return platformSchemas[document.getElementById('platformCatalogSelect').value];
+  }
+
+  function renderPlatform() {
+    const tenantFields = [
+      { name: 'nombre', label: 'Empresa' },
+      { name: 'estado', label: 'Estado' },
+      { name: 'creado_en', label: 'Creada' }
+    ];
+    const issuerFields = [
+      { name: 'tenant_id', label: 'Empresa' },
+      { name: 'ruc', label: 'RUC' },
+      { name: 'razon_social', label: 'Razón social' },
+      { name: 'ambiente', label: 'Ambiente' },
+      { name: 'estado', label: 'Estado' }
+    ];
+    const configFields = [
+      { name: 'clave', label: 'Clave' },
+      { name: 'valor', label: 'Valor' },
+      { name: 'descripcion', label: 'Descripción' }
+    ];
+    const auditFields = [
+      { name: 'creado_en', label: 'Fecha' },
+      { name: 'tenant_id', label: 'Empresa' },
+      { name: 'accion', label: 'Acción' },
+      { name: 'recurso', label: 'Recurso' },
+      { name: 'exitoso', label: 'Resultado' },
+      { name: 'duracion_ms', label: 'Duración (ms)' }
+    ];
+
+    document.getElementById('platformTenantCount').textContent = platformData.tenants.length;
+    document.getElementById('platformActiveCount').textContent = platformData.tenants.filter(tenant => tenant.estado === 'activo').length;
+    document.getElementById('platformAuditCount').textContent = platformData.audit.length;
+    document.getElementById('platformOverviewTenants').innerHTML = platformTableMarkup(tenantFields, platformData.tenants, 'tenants', { readOnly: true });
+    document.getElementById('platformOverviewAudit').innerHTML = platformTableMarkup(auditFields, platformData.audit.slice(0, 5), 'audit', { readOnly: true });
+    document.getElementById('platformTenantsTable').innerHTML = platformTableMarkup(tenantFields, platformData.tenants, 'tenants');
+    document.getElementById('platformIssuersTable').innerHTML = platformTableMarkup(issuerFields, platformData.issuers, 'issuers');
+    document.getElementById('platformConfigTable').innerHTML = platformTableMarkup(configFields, platformData.systemConfig, 'systemConfig');
+    document.getElementById('platformAuditTable').innerHTML = platformTableMarkup(auditFields, platformData.audit, 'audit', { readOnly: true });
+    renderPlatformCatalog();
+  }
+
+  function renderPlatformCatalog() {
+    const entity = document.getElementById('platformCatalogSelect').value;
+    if (!entity) return;
+    const schema = platformSchemas[entity];
+    document.getElementById('platformCatalogTable').innerHTML = platformTableMarkup(
+      schema.fields.map(field => ({ name: field.name, label: field.label })),
+      platformData.catalogs[entity],
+      entity
+    );
+  }
+
+  function recordPlatformAudit(action, resource, tenantId) {
+    const date = new Date();
+    const stamp = date.toLocaleString('es-EC', { dateStyle: 'short', timeStyle: 'short' });
+    platformData.audit.unshift({
+      creado_en: stamp,
+      tenant_id: tenantId || '',
+      accion: action,
+      recurso: resource,
+      exitoso: true,
+      duracion_ms: 24
+    });
+  }
+
+  function platformOptions(field) {
+    if (field.optionsFrom === 'tenants') {
+      return platformData.tenants.map(tenant => ({ value: tenant.id, label: tenant.nombre }));
+    }
+    if (field.optionsFrom === 'taxes') {
+      return platformData.catalogs.catalogo_impuestos.map(tax => ({ value: tax.codigo_impuesto, label: tax.nombre }));
+    }
+    return (field.options || []).map(value => ({ value, label: value }));
+  }
+
+  function openPlatformEditor(entity, index) {
+    const schema = platformEntitySchema(entity);
+    if (!schema) return;
+    const rows = platformEntityRows(entity);
+    const record = index === null ? {} : rows[index];
+    if (index !== null && !record) return;
+    editingPlatformRecord = { entity, index };
+
+    document.getElementById('platformModalTitle').textContent = `${index === null ? 'Crear' : 'Editar'} ${schema.title.toLowerCase()}`;
+    document.getElementById('platformModalNote').textContent = entity === 'issuers'
+      ? 'Los datos del certificado digital no forman parte de esta administración.'
+      : '';
+    document.getElementById('platformFormFields').innerHTML = schema.fields.map(field => {
+      const value = record[field.name];
+      if (field.type === 'checkbox') {
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><input name="${field.name}" type="checkbox" ${value === undefined || value ? 'checked' : ''}></label>`;
+      }
+      if (field.type === 'select') {
+        const options = platformOptions(field).map(option =>
+          `<option value="${escapeHtml(option.value)}" ${String(value) === String(option.value) ? 'selected' : ''}>${escapeHtml(option.label)}</option>`
+        ).join('');
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><select name="${field.name}" ${field.required ? 'required' : ''}>${options}</select></label>`;
+      }
+      if (field.type === 'textarea') {
+        if (entity === 'systemConfig' && field.name === 'valor' && isSensitiveConfigValue(record)) {
+          return `<label class="field"><span>${escapeHtml(field.label)}</span><input name="${field.name}" type="password" value="${escapeHtml(value || '')}" ${field.required ? 'required' : ''}></label>`;
+        }
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><textarea name="${field.name}" ${field.required ? 'required' : ''}>${escapeHtml(value || '')}</textarea></label>`;
+      }
+      return `<label class="field"><span>${escapeHtml(field.label)}</span><input name="${field.name}" type="${field.type || 'text'}" value="${escapeHtml(value || '')}" ${field.required ? 'required' : ''}></label>`;
+    }).join('');
+    document.getElementById('platformModal').classList.add('open');
+  }
+
+  function closePlatformModal() {
+    document.getElementById('platformModal').classList.remove('open');
+    editingPlatformRecord = null;
+  }
+
+  document.getElementById('platformForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!editingPlatformRecord) return;
+    const { entity, index } = editingPlatformRecord;
+    const schema = platformEntitySchema(entity);
+    const rows = platformEntityRows(entity);
+    const record = {};
+    schema.fields.forEach(field => {
+      const control = event.currentTarget.elements.namedItem(field.name);
+      record[field.name] = field.type === 'checkbox' ? control.checked : control.value;
+    });
+
+    const uniqueField = entity === 'tenants' ? null
+      : schema.fields.find(field =>
+        entity === 'issuers' ? field.name === 'ruc'
+          : entity === 'systemConfig' ? field.name === 'clave'
+          : ['codigo_impuesto', 'codigo_porcentaje', 'codigo', 'clave'].includes(field.name)
+      );
+    if (uniqueField && rows.some((row, rowIndex) => rowIndex !== index && row[uniqueField.name] === record[uniqueField.name])) {
+      window.alert(`${uniqueField.label} ya existe en este catálogo.`);
+      return;
+    }
+    if (entity === 'issuers' && rows.some((row, rowIndex) => rowIndex !== index && row.tenant_id === record.tenant_id)) {
+      window.alert('La empresa ya tiene un emisor registrado.');
+      return;
+    }
+
+    if (index === null) {
+      if (entity === 'tenants') {
+        record.id = `tenant-${Date.now()}`;
+        record.creado_en = new Date().toISOString().slice(0, 10);
+      }
+      rows.push(record);
+      recordPlatformAudit('crear', entity, record.tenant_id || record.id);
+    } else {
+      Object.assign(rows[index], record);
+      recordPlatformAudit('actualizar', entity, record.tenant_id || rows[index].id);
+    }
+    closePlatformModal();
+    renderPlatform();
+  });
+
+  function togglePlatformStatus(entity, index) {
+    const row = platformEntityRows(entity)[index];
+    if (!row) return;
+    if (typeof row.activo === 'boolean') row.activo = !row.activo;
+    else if (row.estado === 'activo') row.estado = 'suspendido';
+    else row.estado = 'activo';
+    recordPlatformAudit('cambiar_estado', entity, row.tenant_id || row.id);
+    renderPlatform();
+  }
+
+  document.querySelectorAll('.platform-tab').forEach(button => {
+    button.addEventListener('click', () => selectPlatformTab(button.dataset.platformTab));
+  });
+  document.querySelectorAll('[data-open-platform-tab]').forEach(button => {
+    button.addEventListener('click', () => {
+      const tab = button.dataset.openPlatformTab;
+      selectPlatformTab(tab);
+    });
+  });
+  document.getElementById('platformCatalogSelect').innerHTML = Object.entries(catalogLabels)
+    .map(([value, label]) => `<option value="${value}">${escapeHtml(label)}</option>`)
+    .join('');
+  document.getElementById('platformCatalogSelect').addEventListener('change', renderPlatformCatalog);
+  document.querySelectorAll('[data-create-entity]').forEach(button => {
+    button.addEventListener('click', () => openPlatformEditor(button.dataset.createEntity, null));
+  });
+  document.querySelector('[data-create-catalog]').addEventListener('click', () => {
+    openPlatformEditor(document.getElementById('platformCatalogSelect').value, null);
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-platform-action]');
+    if (!button) return;
+    const entity = button.dataset.entity;
+    const index = Number(button.dataset.index);
+    if (button.dataset.platformAction === 'edit') openPlatformEditor(entity, index);
+    if (button.dataset.platformAction === 'toggle') togglePlatformStatus(entity, index);
+  });
+  document.getElementById('platformModal').addEventListener('click', event => {
+    if (event.target.id === 'platformModal') closePlatformModal();
+  });
+
+  let editingCompanyRecord = null;
+
+  function updateEnvironmentBadge(environment) {
+    const badge = document.getElementById('envBadge');
+    const production = environment === 'produccion';
+    badge.textContent = production ? 'Ambiente de producción' : 'Ambiente de pruebas';
+    badge.classList.toggle('prod', production);
+  }
+
+  function companyEntityRows(entity) {
+    if (entity === 'products') return PRODUCTOS;
+    return companyData[entity];
+  }
+
+  function companySelectOptions(field) {
+    if (field.optionsFrom === 'establishments') {
+      return companyData.establishments.map(item => ({ value: item.id, label: `${item.codigo} · ${item.direccion}` }));
+    }
+    if (field.optionsFrom === 'points') {
+      return companyData.points.map(item => ({ value: item.id, label: `${item.codigo} · ${item.descripcion}` }));
+    }
+    return (field.options || []).map((label, index) => ({
+      value: field.optionValues ? field.optionValues[index] : label,
+      label
+    }));
+  }
+
+  function renderCompanyTable(targetId, entity, fields, editable) {
+    const canEdit = editable === undefined ? activeProfile === 'administrador_empresa' : editable;
+    const rows = companyEntityRows(entity);
+    if (!rows.length) {
+      document.getElementById(targetId).innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted)">Sin registros</div>';
+      return;
+    }
+    const header = fields.map(field => `<th>${escapeHtml(field.label)}</th>`).join('');
+    const body = rows.map((row, index) => {
+      const cells = fields.map(field => {
+        let value = row[field.name];
+        if (field.name === 'establecimiento_id') {
+          const item = companyData.establishments.find(entry => entry.id === value);
+          value = item ? item.codigo : value;
+        } else if (field.name === 'punto_emision_id') {
+          const item = companyData.points.find(entry => entry.id === value);
+          value = item ? `${item.codigo} · ${item.descripcion}` : value;
+        } else if (field.name === 'roles') {
+          value = Array.isArray(value) ? value.map(role => role === 'administrador_empresa' ? 'Administrador de empresa' : 'Operador').join(', ') : '';
+        }
+        if (typeof value === 'boolean') {
+          value = `<span class="badge ${value ? 'autorizado' : 'rechazado'}">${value ? 'Activo' : 'Inactivo'}</span>`;
+        } else if (field.name === 'estado') {
+          const active = value === 'activo';
+          value = `<span class="badge ${active ? 'autorizado' : 'rechazado'}">${active ? 'Activo' : 'Inactivo'}</span>`;
+        } else if (field.name === 'precio_unitario') {
+          value = `$${Number(value).toFixed(2)}`;
+        } else {
+          value = escapeHtml(value);
+        }
+        return `<td>${value}</td>`;
+      }).join('');
+      const actions = !canEdit ? ''
+        : entity === 'apiKeys'
+        ? `<td><div class="platform-actions">
+            <button class="btn btn-sm" type="button" data-company-action="edit" data-entity="${entity}" data-index="${index}">Renombrar</button>
+            ${row.activo ? `<button class="btn btn-sm" type="button" data-company-action="revoke" data-index="${index}">Revocar</button>` : ''}
+          </div></td>`
+        : `<td><div class="platform-actions">
+            <button class="btn btn-sm" type="button" data-company-action="edit" data-entity="${entity}" data-index="${index}">Editar</button>
+            ${fields.some(field => field.name === 'estado' || field.name === 'activo')
+              ? `<button class="btn btn-sm" type="button" data-company-action="toggle" data-entity="${entity}" data-index="${index}">Cambiar estado</button>`
+              : ''}
+          </div></td>`;
+      return `<tr>${cells}${actions}</tr>`;
+    }).join('');
+    document.getElementById(targetId).innerHTML = `<table><thead><tr>${header}${canEdit ? '<th>Acciones</th>' : ''}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function renderAdminCompany() {
+    renderCompanyTable('establishmentsTable', 'establishments', [
+      { name: 'codigo', label: 'Código' },
+      { name: 'direccion', label: 'Dirección' },
+      { name: 'estado', label: 'Estado' }
+    ]);
+    renderCompanyTable('pointsTable', 'points', [
+      { name: 'establecimiento_id', label: 'Establecimiento' },
+      { name: 'codigo', label: 'Código' },
+      { name: 'descripcion', label: 'Descripción' },
+      { name: 'estado', label: 'Estado' }
+    ]);
+    renderCompanyTable('sequencesTable', 'sequences', [
+      { name: 'punto_emision_id', label: 'Punto de emisión' },
+      { name: 'tipo_comprobante', label: 'Tipo de comprobante' },
+      { name: 'ultimo_secuencial', label: 'Último secuencial' },
+      { name: 'updated_at', label: 'Actualizado' }
+    ]);
+    renderCompanyTable('usersTable', 'users', [
+      { name: 'email', label: 'Correo' },
+      { name: 'roles', label: 'Roles' },
+      { name: 'activo', label: 'Estado' },
+      { name: 'last_login', label: 'Último acceso' }
+    ]);
+    renderCompanyTable('apiKeysTable', 'apiKeys', [
+      { name: 'nombre', label: 'Integración' },
+      { name: 'key_prefix', label: 'Prefijo' },
+      { name: 'activo', label: 'Estado' },
+      { name: 'ultimo_uso', label: 'Último uso' },
+      { name: 'revocado_en', label: 'Revocada' }
+    ]);
+    renderCatalogo(true);
+    renderProductOptions();
+  }
+
+  function openCompanyEditor(entity, index) {
+    const schema = companySchemas[entity];
+    if (!schema) return;
+    const rows = companyEntityRows(entity);
+    const record = index === null ? {} : rows[index];
+    if (index !== null && !record) return;
+    editingCompanyRecord = { entity, index };
+    document.getElementById('companyModalTitle').textContent = `${index === null ? 'Crear' : 'Editar'} ${schema.title.toLowerCase()}`;
+    document.getElementById('companyFormFields').innerHTML = schema.fields.map(field => {
+      const value = record[field.name];
+      if (field.type === 'checkbox') {
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><input name="${field.name}" type="checkbox" ${value === undefined || value ? 'checked' : ''}></label>`;
+      }
+      if (field.type === 'checks') {
+        const selected = value || [];
+        return `<fieldset class="field"><legend>${escapeHtml(field.label)}</legend><div class="check-list">${field.options.map(option =>
+          `<label><input type="checkbox" name="${field.name}" value="${escapeHtml(option.value)}" ${selected.includes(option.value) ? 'checked' : ''}> ${escapeHtml(option.label)}</label>`
+        ).join('')}</div></fieldset>`;
+      }
+      if (field.type === 'select') {
+        const options = companySelectOptions(field).map(option =>
+          `<option value="${escapeHtml(option.value)}" ${String(value) === String(option.value) ? 'selected' : ''}>${escapeHtml(option.label)}</option>`
+        ).join('');
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><select name="${field.name}" ${field.required ? 'required' : ''}>${options}</select></label>`;
+      }
+      if (field.type === 'textarea') {
+        return `<label class="field"><span>${escapeHtml(field.label)}</span><textarea name="${field.name}" ${field.required ? 'required' : ''}>${escapeHtml(value || '')}</textarea></label>`;
+      }
+      return `<label class="field"><span>${escapeHtml(field.label)}</span><input name="${field.name}" type="${field.type || 'text'}" value="${escapeHtml(value || '')}" ${field.required ? 'required' : ''} ${field.maxLength ? `maxlength="${field.maxLength}"` : ''} ${field.pattern ? `pattern="${field.pattern}"` : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.step ? `step="${field.step}"` : ''}></label>`;
+    }).join('');
+    document.getElementById('companyModal').classList.add('open');
+  }
+
+  function closeCompanyModal() {
+    document.getElementById('companyModal').classList.remove('open');
+    editingCompanyRecord = null;
+  }
+
+  document.getElementById('companyForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!editingCompanyRecord) return;
+    const { entity, index } = editingCompanyRecord;
+    const schema = companySchemas[entity];
+    const rows = companyEntityRows(entity);
+    const record = {};
+    schema.fields.forEach(field => {
+      if (field.type === 'checks') {
+        record[field.name] = Array.from(event.currentTarget.querySelectorAll(`input[name="${field.name}"]:checked`)).map(input => input.value);
+        return;
+      }
+      const control = event.currentTarget.elements.namedItem(field.name);
+      record[field.name] = field.type === 'checkbox' ? control.checked : control.value;
+      if (field.type === 'number') record[field.name] = Number(record[field.name]);
+    });
+    if (entity === 'users' && record.roles.length === 0) {
+      window.alert('Asigna al menos un rol de empresa.');
+      return;
+    }
+    if (entity === 'sequences' && rows.some((row, rowIndex) =>
+      rowIndex !== index && row.punto_emision_id === record.punto_emision_id && row.tipo_comprobante === record.tipo_comprobante
+    )) {
+      window.alert('Ya existe un secuencial para ese punto y tipo de comprobante.');
+      return;
+    }
+    const uniqueField = {
+      establishments: 'codigo',
+      users: 'email',
+      products: 'codigo_principal'
+    }[entity];
+    if (uniqueField && rows.some((row, rowIndex) => rowIndex !== index && row[uniqueField] === record[uniqueField])) {
+      window.alert(`${uniqueField} ya existe en este emisor.`);
+      return;
+    }
+    if (entity === 'points' && rows.some((row, rowIndex) =>
+      rowIndex !== index && row.establecimiento_id === record.establecimiento_id && row.codigo === record.codigo
+    )) {
+      window.alert('Ya existe ese código de punto en el establecimiento seleccionado.');
+      return;
+    }
+
+    if (index === null) {
+      if (entity === 'establishments' || entity === 'points' || entity === 'users') record.id = `${entity}-${Date.now()}`;
+      if (entity === 'users') record.last_login = 'Sin acceso';
+      if (entity === 'sequences') record.updated_at = new Date().toISOString().slice(0, 10);
+      if (entity === 'apiKeys') {
+        record.key_prefix = `hk_live_${Math.random().toString(36).slice(2, 8)}`;
+        record.activo = true;
+        record.ultimo_uso = 'Sin uso';
+        record.revocado_en = '';
+      }
+      rows.push(record);
+      if (entity === 'apiKeys') {
+        document.getElementById('apiKeyNotice').textContent = `API key creada (simulación). Prefijo: ${record.key_prefix}. La clave completa no se guarda ni se muestra en este mockup.`;
+      }
+    } else {
+      Object.assign(rows[index], record);
+      if (entity === 'sequences') rows[index].updated_at = new Date().toISOString().slice(0, 10);
+    }
+    closeCompanyModal();
+    renderAdminCompany();
+  });
+
+  document.querySelectorAll('[data-create-company]').forEach(button => {
+    button.addEventListener('click', () => openCompanyEditor(button.dataset.createCompany, null));
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-company-action]');
+    if (!button) return;
+    const entity = button.dataset.entity;
+    const index = Number(button.dataset.index);
+    const row = companyEntityRows(entity)[index];
+    if (!row) return;
+    if (button.dataset.companyAction === 'edit') openCompanyEditor(entity, index);
+    if (button.dataset.companyAction === 'toggle') {
+      if (typeof row.activo === 'boolean') row.activo = !row.activo;
+      else row.estado = row.estado === 'activo' ? 'inactivo' : 'activo';
+      renderAdminCompany();
+    }
+    if (button.dataset.companyAction === 'revoke' && window.confirm(`¿Revocar la API key ${row.key_prefix}?`)) {
+      row.activo = false;
+      row.revocado_en = new Date().toLocaleDateString('es-EC');
+      renderAdminCompany();
+    }
+  });
+  document.getElementById('companyModal').addEventListener('click', event => {
+    if (event.target.id === 'companyModal') closeCompanyModal();
+  });
+
+  document.getElementById('issuerSettingsForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    ['nombre_comercial', 'direccion_matriz', 'email_reply_to', 'contribuyente_especial', 'agente_retencion', 'ambiente'].forEach(name => {
+      companyData.issuer[name] = form.elements.namedItem(name).value;
+    });
+    companyData.issuer.obligado_contabilidad = form.elements.namedItem('obligado_contabilidad').checked;
+    companyData.issuer.contribuyente_rimpe = form.elements.namedItem('contribuyente_rimpe').checked;
+    updateEnvironmentBadge(companyData.issuer.ambiente);
+    document.getElementById('issuerSaveNotice').textContent = 'Datos fiscales guardados (simulación).';
+  });
+
+  document.getElementById('certificateForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const file = form.elements.namedItem('certificateFile').files[0];
+    if (!file || !file.name.toLowerCase().endsWith('.p12')) {
+      window.alert('Selecciona un archivo de certificado .p12.');
+      return;
+    }
+    const today = new Date().toLocaleDateString('es-EC');
+    companyData.issuer.certificado_nombre = file.name;
+    companyData.issuer.certificado_updated_at = today;
+    companyData.issuer.fecha_verificacion = today;
+    document.getElementById('certificateName').textContent = file.name;
+    document.getElementById('certificateVerified').textContent = today;
+    document.getElementById('certificateSubject').textContent = `Titular: ${companyData.issuer.certificado_sujeto} · Última actualización: ${today}`;
+    form.reset();
+    document.getElementById('certificateSaveNotice').textContent = 'Certificado verificado (simulación). La contraseña no se muestra.';
+  });
+
+  let editingReceiverId = null;
+  let activeDocumentId = null;
+
+  function renderReceivers() {
+    const search = document.getElementById('receiverSearch').value.trim().toLowerCase();
+    const rows = RECEIVERS.filter(receiver =>
+      !search || receiver.identificacion.toLowerCase().includes(search) ||
+      receiver.razon_social.toLowerCase().includes(search)
+    );
+    document.getElementById('receiversTable').innerHTML = rows.length
+      ? `<table><thead><tr><th>Tipo ID</th><th>Identificación</th><th>Razón social</th><th>Dirección</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr></thead><tbody>${rows.map(receiver => `
+          <tr>
+            <td>${escapeHtml(receiver.tipo_identificacion)}</td><td>${escapeHtml(receiver.identificacion)}</td>
+            <td>${escapeHtml(receiver.razon_social)}</td><td>${escapeHtml(receiver.direccion)}</td>
+            <td>${escapeHtml(receiver.email)}</td><td>${escapeHtml(receiver.telefono)}</td>
+            <td><button class="btn btn-sm" type="button" onclick="openReceiverEditor('${receiver.id}')">Editar</button></td>
+          </tr>`).join('')}</tbody></table>`
+      : '<div style="padding:24px;text-align:center;color:var(--muted)">No se encontraron receptores.</div>';
+    document.getElementById('receiverOptions').innerHTML = RECEIVERS.map(receiver =>
+      `<option value="${escapeHtml(receiver.identificacion)} · ${escapeHtml(receiver.razon_social)}"></option>`
+    ).join('');
+  }
+
+  function openReceiverEditor(id) {
+    const receiver = id ? RECEIVERS.find(item => item.id === id) : null;
+    if (id && !receiver) return;
+    editingReceiverId = id;
+    document.getElementById('receiverModalTitle').textContent = receiver ? 'Editar receptor' : 'Nuevo receptor';
+    const form = document.getElementById('receiverForm');
+    ['tipo_identificacion', 'identificacion', 'razon_social', 'direccion', 'email', 'telefono'].forEach(name => {
+      form.elements.namedItem(name).value = receiver ? receiver[name] : '';
+    });
+    form.elements.namedItem('tipo_identificacion').value = receiver ? receiver.tipo_identificacion : '04';
+    document.getElementById('receiverModal').classList.add('open');
+  }
+
+  function closeReceiverModal() {
+    document.getElementById('receiverModal').classList.remove('open');
+    editingReceiverId = null;
+  }
+
+  document.getElementById('receiverForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const receiver = {};
+    ['tipo_identificacion', 'identificacion', 'razon_social', 'direccion', 'email', 'telefono'].forEach(name => {
+      receiver[name] = form.elements.namedItem(name).value.trim();
+    });
+    const duplicate = RECEIVERS.some(item =>
+      item.id !== editingReceiverId &&
+      item.tipo_identificacion === receiver.tipo_identificacion &&
+      item.identificacion === receiver.identificacion
+    );
+    if (duplicate) {
+      window.alert('Ya existe un receptor con ese tipo y número de identificación.');
+      return;
+    }
+    if (editingReceiverId) {
+      Object.assign(RECEIVERS.find(item => item.id === editingReceiverId), receiver);
+    } else {
+      receiver.id = `receiver-${Date.now()}`;
+      RECEIVERS.push(receiver);
+    }
+    closeReceiverModal();
+    renderReceivers();
+  });
+  document.getElementById('receiverSearch').addEventListener('input', renderReceivers);
+  document.getElementById('receiverModal').addEventListener('click', event => {
+    if (event.target.id === 'receiverModal') closeReceiverModal();
+  });
+
+  function fillReceiverFromLookup() {
+    const query = document.getElementById('receiverLookup').value.trim();
+    const receiver = RECEIVERS.find(item =>
+      query === item.identificacion || query === `${item.identificacion} · ${item.razon_social}` ||
+      query.toLowerCase() === item.razon_social.toLowerCase()
+    );
+    if (!receiver) return;
+    document.getElementById('recTipoId').value = receiver.tipo_identificacion;
+    document.getElementById('recIdent').value = receiver.identificacion;
+    document.getElementById('recNombre').value = receiver.razon_social;
+    document.getElementById('recEmail').value = receiver.email;
+    document.getElementById('recDireccion').value = receiver.direccion;
+    document.getElementById('recTelefono').value = receiver.telefono;
+  }
+  document.getElementById('receiverLookup').addEventListener('change', fillReceiverFromLookup);
+
+  function initializeEmissionForm() {
+    const establishmentSelect = document.getElementById('emisionEstablishment');
+    establishmentSelect.innerHTML = companyData.establishments.filter(item => item.estado === 'activo')
+      .map(item => `<option value="${item.id}">${escapeHtml(item.codigo)} · ${escapeHtml(item.direccion)}</option>`).join('');
+    establishmentSelect.onchange = renderEmissionPoints;
+    document.getElementById('emisionPoint').onchange = updateEmissionSequence;
+    document.getElementById('comprobanteTipo').onchange = () => {
+      renderTypeSpecificFields();
+      updateEmissionSequence();
+    };
+    renderTypeSpecificFields();
+    renderEmissionPoints();
+    renderProductOptions();
+  }
+
+  function renderEmissionPoints() {
+    const establishmentId = document.getElementById('emisionEstablishment').value;
+    const points = companyData.points.filter(item => item.establecimiento_id === establishmentId && item.estado === 'activo');
+    document.getElementById('emisionPoint').innerHTML = points
+      .map(item => `<option value="${item.id}">${escapeHtml(item.codigo)} · ${escapeHtml(item.descripcion)}</option>`).join('');
+    updateEmissionSequence();
+  }
+
+  function updateEmissionSequence() {
+    const selectedPoint = document.getElementById('emisionPoint').value;
+    const typeCodes = { factura: '01', nota_credito: '04', nota_debito: '05', guia_remision: '06', liquidacion_compra: '03', retencion: '07' };
+    const type = document.getElementById('comprobanteTipo').value;
+    const code = typeCodes[type];
+    const row = companyData.sequences.find(item => item.punto_emision_id === selectedPoint && item.tipo_comprobante === code);
+    const number = row ? row.ultimo_secuencial + 1 : 1;
+    document.getElementById('sequencePreview').textContent = String(number).padStart(9, '0');
+  }
+
+  function renderTypeSpecificFields() {
+    const type = document.getElementById('comprobanteTipo').value;
+    const labels = {
+      factura: 'Factura',
+      nota_credito: 'Nota de crédito',
+      nota_debito: 'Nota de débito',
+      guia_remision: 'Guía de remisión',
+      liquidacion_compra: 'Liquidación de compra',
+      retencion: 'Comprobante de retención'
+    };
+    const header = `<div class="page-head"><p>Tipo seleccionado: <strong>${labels[type]}</strong> · Secuencial <strong id="sequencePreview">000000001</strong></p></div>`;
+    const typeCodes = { factura: '01', nota_credito: '04', nota_debito: '05', guia_remision: '06', liquidacion_compra: '03', retencion: '07' };
+    const authorizedDocs = DOCS.filter(doc => doc.estado === 'autorizado');
+    const referenceOptions = authorizedDocs.map(doc =>
+      `<option value="${escapeHtml(doc.sec)}" data-type="${typeCodes[doc.tipo] || ''}">${escapeHtml(labelTipo(doc.tipo))} ${escapeHtml(doc.sec)} · ${escapeHtml(doc.receptor)}</option>`
+    ).join('');
+    const reference = `
+      <div class="form-row">
+        <div class="field"><label>Comprobante autorizado relacionado</label><select name="doc_modificado_numero" id="referencedDocument" required><option value="">Selecciona un comprobante</option>${referenceOptions}</select></div>
+        <div class="field"><label>Tipo de documento modificado</label><select name="doc_modificado_tipo" id="referencedDocumentType" required><option value="01">Factura</option><option value="03">Liquidación de compra</option><option value="04">Nota de crédito</option><option value="05">Nota de débito</option><option value="06">Guía de remisión</option><option value="07">Retención</option></select></div>
+        <div class="field"><label>Fecha de emisión relacionada</label><input name="fecha_emision_referencia" type="date" required></div>
+        <div class="field"><label>Motivo</label><input name="motivo" placeholder="Motivo de modificación" required></div>
+        <div class="field"><label>Valor de modificación</label><input name="valor_modificacion" type="number" min="0" step="0.01" value="0" required></div>
+      </div>`;
+    let specific = '';
+    if (type === 'nota_credito' || type === 'nota_debito') {
+      specific = `<div class="form-section"><h3>Referencia al comprobante autorizado</h3>${reference}</div>`;
+    } else if (type === 'guia_remision') {
+      specific = `<div class="form-section"><h3>Datos de traslado</h3><div class="form-row">
+        <div class="field"><label>Dirección de partida</label><input name="dir_partida" required></div>
+        <div class="field"><label>Placa</label><input name="placa" required></div>
+        <div class="field"><label>RUC transportista</label><input name="ruc_transportista" required></div>
+        <div class="field"><label>Razón social transportista</label><input name="razon_social_transportista" required></div>
+        <div class="field"><label>Inicio de transporte</label><input name="fecha_ini_transporte" type="date" required></div>
+        <div class="field"><label>Fin de transporte</label><input name="fecha_fin_transporte" type="date" required></div>
+        <div class="field"><label>Identificación destinatario</label><input name="identificacion_destinatario" required></div>
+        <div class="field"><label>Razón social destinatario</label><input name="razon_social_destinatario" required></div>
+        <div class="field"><label>Dirección destinatario</label><input name="dir_destinatario" required></div>
+        <div class="field"><label>Motivo de traslado</label><input name="motivo_traslado" required></div>
+        <div class="field"><label>Ruta</label><input name="ruta"></div>
+      </div></div>`;
+    } else if (type === 'retencion') {
+      specific = `<div class="form-section"><h3>Documento sustento y retención</h3><div class="form-row">
+        <div class="field"><label>Tipo documento sustento</label><input name="cod_doc_sustento" value="01" required></div>
+        <div class="field"><label>Número documento sustento</label><input name="num_doc_sustento" required></div>
+        <div class="field"><label>Fecha documento sustento</label><input name="fecha_emision_doc_sustento" type="date" required></div>
+        <div class="field"><label>Código de retención</label><input name="codigo_retencion" required></div>
+        <div class="field"><label>Base imponible</label><input name="base_imponible" type="number" min="0" step="0.01" value="0" required></div>
+        <div class="field"><label>Porcentaje retenido</label><input name="porcentaje_retener" type="number" min="0" step="0.01" value="0" required></div>
+      </div></div>`;
+    }
+    document.getElementById('tipoComprobanteFields').innerHTML = header + specific;
+    document.getElementById('paymentSection').hidden = !['factura', 'liquidacion_compra'].includes(type);
+    const referenceSelect = document.getElementById('referencedDocument');
+    if (referenceSelect) {
+      referenceSelect.addEventListener('change', () => {
+        const selected = referenceSelect.options[referenceSelect.selectedIndex];
+        const typeSelect = document.getElementById('referencedDocumentType');
+        if (selected.dataset.type) typeSelect.value = selected.dataset.type;
+        const source = DOCS.find(doc => doc.sec === referenceSelect.value);
+        if (source && source.fecha) {
+          const parts = source.fecha.split('/');
+          if (parts.length === 3) document.querySelector('[name="fecha_emision_referencia"]').value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+      });
+    }
+  }
+
+  function renderProductOptions() {
+    document.getElementById('productOptions').innerHTML = PRODUCTOS.filter(item => item.activo).map(item =>
+      `<option value="${escapeHtml(item.codigo_principal)}" label="${escapeHtml(item.descripcion)}"></option>`
+    ).join('');
+  }
+
+  function selectProductForItem(index, code) {
+    const product = PRODUCTOS.find(item => item.codigo_principal === code && item.activo);
+    items[index].codigo = code;
+    if (!product) return;
+    items[index].desc = product.descripcion;
+    items[index].precio = Number(product.precio_unitario);
+    items[index].iva = product.codigo_porcentaje_default === '4' ? 15 : 0;
+    renderItems();
+  }
+
+  function renderEmailHistory(doc) {
+    const attempts = doc.emailAttempts || [];
+    document.getElementById('emailHistory').innerHTML = attempts.length
+      ? `<table><thead><tr><th>Fecha</th><th>Destinatario</th><th>Estado</th><th>Error</th></tr></thead><tbody>${attempts.map(item =>
+        `<tr><td>${escapeHtml(item.fecha_envio)}</td><td>${escapeHtml(item.destinatario)}</td><td>${escapeHtml(item.estado)}</td><td>${escapeHtml(item.error)}</td></tr>`
+      ).join('')}</tbody></table>`
+      : '<p class="platform-note">No hay intentos de envío registrados.</p>';
+  }
+
+  function downloadArtifact(id, kind) {
+    const doc = DOCS.find(item => item.id === id);
+    if (!doc) return;
+    const safeText = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, ' ');
+    const filename = `${doc.tipo}_${doc.sec}`;
+    if (kind === 'xml' || kind === 'signed') {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<comprobante tipo="${escapeHtml(doc.tipo)}" demo="true"><nota>ARCHIVO DEMOSTRATIVO, NO VALIDO PARA EL SRI</nota><secuencial>${escapeHtml(doc.sec)}</secuencial><receptor>${escapeHtml(doc.receptor)}</receptor><identificacion>${escapeHtml(doc.ident)}</identificacion><total>${Number(doc.total).toFixed(2)}</total><estado>${escapeHtml(doc.estado)}</estado></comprobante>`;
+      downloadBlob(new Blob([xml], { type: 'application/xml' }), `${filename}_${kind}.xml`);
+      return;
+    }
+    const text = ['HANGAROA · RIDE DEMOSTRATIVO · NO VÁLIDO PARA EL SRI', `Comprobante: ${labelTipo(doc.tipo)} ${doc.sec}`, `Receptor: ${safeText(doc.receptor)}`, `Identificación: ${safeText(doc.ident)}`, `Fecha: ${doc.fecha}`, `Total: $${Number(doc.total).toFixed(2)}`];
+    downloadBlob(new Blob([buildDemoPdf(text)], { type: 'application/pdf' }), `${filename}_ride.pdf`);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function buildDemoPdf(lines) {
+    const escapePdf = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\x20-\x7E]/g, ' ').replace(/([\\()])/g, '\\$1');
+    const commands = lines.map((line, index) =>
+      `BT /F1 ${index === 0 ? 14 : 11} Tf 50 ${760 - index * 24} Td (${escapePdf(line)}) Tj ET`
+    ).join('\n');
+    const objects = [
+      '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+      '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+      '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj',
+      '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+      `5 0 obj << /Length ${commands.length} >> stream\n${commands}\nendstream endobj`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    objects.forEach(object => {
+      offsets.push(pdf.length);
+      pdf += `${object}\n`;
+    });
+    const xrefOffset = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    offsets.slice(1).forEach(offset => { pdf += `${String(offset).padStart(10, '0')} 00000 n \n`; });
+    pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+    return pdf;
+  }
 
   /* ============================================================
      RENDER: DASHBOARD
@@ -702,6 +2153,7 @@
   function openDetail(id) {
     const d = DOCS.find(x => x.id === id);
     if (!d) return;
+    activeDocumentId = id;
     document.getElementById('modalTitle').textContent = `${labelTipo(d.tipo)} · ${d.sec}`;
     document.getElementById('modalSubtitle').textContent = `${d.receptor} · ${d.fecha}`;
 
@@ -727,13 +2179,42 @@
       return `<li class="${cls}"><strong>${p.label}</strong></li>`;
     }).join('');
 
+    const authorized = d.estado === 'autorizado';
+    document.getElementById('downloadAuthorizedXml').hidden = !authorized;
+    document.getElementById('downloadRide').hidden = !authorized;
+    document.getElementById('resendEmail').hidden = !authorized;
+    document.getElementById('resendEmail').disabled = !d.email;
+    document.getElementById('resendEmailNotice').textContent = authorized && !d.email
+      ? 'El receptor no tiene correo registrado para este comprobante.'
+      : '';
+    renderEmailHistory(d);
+    document.getElementById('downloadSignedXml').onclick = () => downloadArtifact(id, 'signed');
+    document.getElementById('downloadAuthorizedXml').onclick = () => downloadArtifact(id, 'xml');
+    document.getElementById('downloadRide').onclick = () => downloadArtifact(id, 'ride');
     document.getElementById('modalOverlay').classList.add('open');
   }
   function closeModal() {
     document.getElementById('modalOverlay').classList.remove('open');
+    activeDocumentId = null;
   }
   document.getElementById('modalOverlay').addEventListener('click', e => {
     if (e.target.id === 'modalOverlay') closeModal();
+  });
+  document.getElementById('resendEmail').addEventListener('click', () => {
+    const doc = DOCS.find(item => item.id === activeDocumentId);
+    if (!doc || doc.estado !== 'autorizado' || !doc.email) return;
+    doc.emailAttempts = doc.emailAttempts || [];
+    doc.emailAttempts.unshift({
+      fecha_envio: new Date().toLocaleString('es-EC'),
+      destinatario: doc.email,
+      tipo_envio: 'xml_ride',
+      estado: 'enviado',
+      proveedor: 'Simulación',
+      provider_message_id: `demo-${Date.now()}`,
+      error: ''
+    });
+    renderEmailHistory(doc);
+    document.getElementById('resendEmailNotice').textContent = `Reenvío simulado a ${doc.email}.`;
   });
 
   /* ============================================================
@@ -761,13 +2242,13 @@
   function renderItems() {
     document.getElementById('itemsBody').innerHTML = items.map((it, idx) => `
       <tr>
-        <td><input value="${it.codigo}" onchange="items[${idx}].codigo=this.value"></td>
-        <td><input value="${it.desc}" onchange="items[${idx}].desc=this.value"></td>
+        <td><input list="productOptions" value="${escapeHtml(it.codigo)}" onchange="selectProductForItem(${idx},this.value)"></td>
+        <td><input value="${escapeHtml(it.desc)}" onchange="items[${idx}].desc=this.value"></td>
         <td><input type="number" value="${it.cant}" min="0.01" step="0.01" onchange="items[${idx}].cant=parseFloat(this.value)||0;renderItems()"></td>
         <td><input type="number" value="${it.precio}" min="0" step="0.01" onchange="items[${idx}].precio=parseFloat(this.value)||0;renderItems()"></td>
         <td><input type="number" value="${it.iva}" min="0" step="1" onchange="items[${idx}].iva=parseFloat(this.value)||0;renderItems()"></td>
         <td>$${(it.cant * it.precio).toFixed(2)}</td>
-        <td><button class="remove-item" onclick="items.splice(${idx},1);renderItems()">×</button></td>
+        <td><button class="remove-item" type="button" onclick="items.splice(${idx},1);renderItems()">×</button></td>
       </tr>
     `).join('');
     calcTotals();
@@ -791,24 +2272,80 @@
   }
 
   function emitir() {
+    const type = document.getElementById('comprobanteTipo').value;
+    const typeCodes = { factura: '01', nota_credito: '04', nota_debito: '05', guia_remision: '06', liquidacion_compra: '03', retencion: '07' };
+    const selectedPoint = document.getElementById('emisionPoint').value;
+    const sequence = companyData.sequences.find(item =>
+      item.punto_emision_id === selectedPoint && item.tipo_comprobante === typeCodes[type]
+    );
+    if (sequence && sequence.ultimo_secuencial >= 999999999) {
+      window.alert('El secuencial alcanzó el máximo permitido.');
+      return;
+    }
+    if (!selectedPoint) {
+      window.alert('Selecciona un punto de emisión activo.');
+      return;
+    }
+    const nextNumber = sequence ? sequence.ultimo_secuencial + 1 : 1;
+    const sec = String(nextNumber).padStart(9, '0');
+    if (sequence) {
+      sequence.ultimo_secuencial = nextNumber;
+      sequence.updated_at = new Date().toISOString().slice(0, 10);
+    } else {
+      companyData.sequences.push({
+        punto_emision_id: selectedPoint,
+        tipo_comprobante: typeCodes[type],
+        ultimo_secuencial: nextNumber,
+        updated_at: new Date().toISOString().slice(0, 10)
+      });
+    }
+    const specialFields = {};
+    document.querySelectorAll('#tipoComprobanteFields [name]').forEach(field => {
+      specialFields[field.name] = field.value;
+    });
+    const baseAmount = Number(document.getElementById('tTotal').textContent.replace('$', ''));
+    const retentionTotal = Number(specialFields.base_imponible || 0) * Number(specialFields.porcentaje_retener || 0) / 100;
+    const now = new Date();
     const box = document.getElementById('progressBox');
     box.classList.add('show');
     const steps = document.querySelectorAll('#progressSteps .step');
     steps.forEach(s => s.classList.remove('active','done'));
 
-    const sec = '000000043';
     const nuevo = {
       id: 'd' + Date.now(),
-      tipo: 'factura',
+      tipo: type,
       sec,
       receptor: document.getElementById('recNombre').value || 'Consumidor final',
       ident: document.getElementById('recIdent').value,
-      fecha: '18/12/2026',
-      total: parseFloat(document.getElementById('tTotal').textContent.replace('$','')),
+      email: document.getElementById('recEmail').value,
+      fecha: now.toLocaleDateString('es-EC'),
+      total: type === 'retencion' ? retentionTotal : type === 'guia_remision' ? 0 : baseAmount,
       estado: 'en_cola',
-      ambiente: 'pruebas'
+      ambiente: companyData.issuer.ambiente,
+      punto_emision_id: selectedPoint,
+      receptorDireccion: document.getElementById('recDireccion').value,
+      receptorTelefono: document.getElementById('recTelefono').value,
+      detalles: items.map((item, index) => ({
+        ...item,
+        detalles_adicionales: index === 0 && document.getElementById('itemAdditionalInfo').value
+          ? [{ nombre: 'Detalle', valor: document.getElementById('itemAdditionalInfo').value }]
+          : []
+      })),
+      infoAdicional: document.getElementById('additionalInfoName').value && document.getElementById('additionalInfoValue').value
+        ? [{ nombre: document.getElementById('additionalInfoName').value, valor: document.getElementById('additionalInfoValue').value }]
+        : [],
+      pagos: ['factura', 'liquidacion_compra'].includes(type) ? {
+        forma_pago: document.getElementById('paymentForm').value,
+        plazo: Number(document.getElementById('paymentTerm').value),
+        unidad_tiempo: document.getElementById('paymentUnit').value
+      } : null,
+      datosEspecificos: specialFields,
+      emailAttempts: [],
+      responseCode: 202
     };
     DOCS.unshift(nuevo);
+    document.getElementById('emisionResponse').textContent = `202 Accepted · Comprobante ${sec} encolado para procesamiento asíncrono.`;
+    updateEmissionSequence();
     renderDashboard();
     renderDocs();
 
@@ -831,18 +2368,25 @@
     }, 1200);
   }
 
+  document.getElementById('emisionForm').addEventListener('submit', event => {
+    event.preventDefault();
+    emitir();
+  });
+
   /* ============================================================
      CATÁLOGO
      ============================================================ */
-  function renderCatalogo() {
-    document.getElementById('catalogoBody').innerHTML = PRODUCTOS.map(p => `
-      <tr>
-        <td><strong>${p.codigo}</strong></td>
-        <td>${p.desc}</td>
-        <td>$${p.precio.toFixed(2)}</td>
-        <td>${p.impuesto}</td>
-      </tr>
-    `).join('');
+  function renderCatalogo(editable) {
+    renderCompanyTable('productsTable', 'products', [
+      { name: 'codigo_principal', label: 'Código principal' },
+      { name: 'codigo_auxiliar', label: 'Código auxiliar' },
+      { name: 'descripcion', label: 'Descripción' },
+      { name: 'unidad_medida', label: 'Unidad' },
+      { name: 'precio_unitario', label: 'Precio unitario' },
+      { name: 'codigo_impuesto_default', label: 'Impuesto' },
+      { name: 'codigo_porcentaje_default', label: 'Porcentaje' },
+      { name: 'activo', label: 'Estado' }
+    ], editable === true && activeProfile === 'administrador_empresa');
   }
 
   /* ============================================================
@@ -852,17 +2396,7 @@
   renderDocs();
   renderItems();
   renderCatalogo();
-
-  document.getElementById('companySelect').addEventListener('change', function() {
-    const badge = document.getElementById('envBadge');
-    if (this.selectedIndex === 1) {
-      badge.textContent = 'Ambiente de producción';
-      badge.classList.add('prod');
-    } else {
-      badge.textContent = 'Ambiente de pruebas';
-      badge.classList.remove('prod');
-    }
-  });
+  updateEnvironmentBadge(companyData.issuer.ambiente);
 </script>
 </body>
 </html>
